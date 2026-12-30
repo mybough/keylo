@@ -8,12 +8,12 @@
     - id: piano-studio
       name: keylo
       config:
-        # First-run sample pack (tar.gz) and its SHA-256. Upload
-        # piano-studio-data/dist/keylo-samples-1.0.0.tar.gz to a GitHub Release
-        # (or any stable HTTPS URL) and set samplePackUrl to that asset URL.
-        # The SHA-256 below is for the 1.0.0 pack built by
-        # `node tools/build-sample-pack.mjs`.
-        samplePackUrl: ''
+        # First-run sample pack (tar.gz) and its SHA-256. The pack is uploaded
+        # as the v1.0.0 GitHub Release asset:
+        #   piano-studio-data/dist/keylo-samples-1.0.0.tar.gz + .sha256
+        # Rebuild with `node tools/build-sample-pack.mjs` if the samples change;
+        # update samplePackUrl/SHA if the release asset moves.
+        samplePackUrl: 'https://github.com/mybough/keylo/releases/download/v1.0.0/keylo-samples-1.0.0.tar.gz'
         samplePackSha256: '3af757391b6f88868164b007c50bc25e9c77dcf7d09d57905c263286166377ac'
         autoDownloadSamples: true
         historyLimit: 24
