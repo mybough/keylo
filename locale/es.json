@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Keylo",
+    "description": "Composición de piano tipo chat: describe una escena, elige uno de siete estilos y una duración de hasta cinco minutos; la IA planea el tema, escribe la partitura completa, la renderiza con 352 muestras reales de Meta Piano y genera un PDF de partitura. Puedes refinar la pieza con mensajes de seguimiento; incluye PNG de piano roll a color, WAV, historial y consumo de tokens. Abre Piano Studio en la barra lateral."
+  }
+}

@@ -1,0 +1,32 @@
+# Keylo bundle patch (v1.0.0, chat + theme-first + pure-black staff PDF).
+# The row is the Host half; the package's `dsh.client` section loads the browser half.
+# Paths are intentionally NOT hard-coded here: by default samples live in
+# `$DSH_HOME/piano-studio/samples` and outputs in `$DSH_HOME/piano-studio/outputs`.
+# For a public install, set `samplePackUrl` to the released sample pack (tar.gz)
+# and `samplePackSha256` to its digest; the plugin downloads it on first run.
+- insert:
+    - id: piano-studio
+      name: keylo
+      config:
+        # First-run sample pack (tar.gz) and its SHA-256. Upload
+        # piano-studio-data/dist/keylo-samples-1.0.0.tar.gz to a GitHub Release
+        # (or any stable HTTPS URL) and set samplePackUrl to that asset URL.
+        # The SHA-256 below is for the 1.0.0 pack built by
+        # `node tools/build-sample-pack.mjs`.
+        samplePackUrl: ''
+        samplePackSha256: '3af757391b6f88868164b007c50bc25e9c77dcf7d09d57905c263286166377ac'
+        autoDownloadSamples: true
+        historyLimit: 24
+        maxNotes: 900
+        maxOutputTokens: 65536
+        planMaxTokens: 8192
+        generationTimeoutMs: 420000
+        maxPromptChars: 3000
+        defaultDurationSec: 45
+        durationOptions: [30, 45, 60, 90, 120, 180, 240, 300]
+        maxDurationSec: 300
+        maxConcurrentJobs: 2
+        temperature: 0.85
+        maxAttempts: 2
+        planAttempts: 2
+        engraveStaff: true

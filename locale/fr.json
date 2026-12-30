@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Keylo",
+    "description": "Composition de piano façon chat : décrivez une scène, choisissez l’un des sept styles et une durée jusqu’à cinq minutes ; l’IA planifie le thème, écrit la partition complète, la rend avec 352 échantillons réels Meta Piano et grave un PDF de partition. Vous pouvez affiner le morceau par messages successifs ; inclut PNG de piano roll coloré, WAV, historique et consommation de tokens. Ouvrez Piano Studio dans la barre latérale."
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Keylo",
+    "description": "Chat-basiertes Klavierkomponieren: Beschreibe eine Szene, wähle einen von sieben Stilen und eine Länge bis fünf Minuten; die KI plant das Thema, schreibt die vollständige Partitur, rendert sie mit 352 echten Meta-Piano-Samples und erstellt eine Noten-PDF. Mit Folgenachrichten kannst du das Stück verfeinern; außerdem farbiges Piano-Roll-PNG, WAV, Verlauf und Token-Verbrauch. Öffne Piano Studio in der Seitenleiste."
+  }
+}
