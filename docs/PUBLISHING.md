@@ -35,7 +35,7 @@ DSH 里“别人能用”有三条路，按省事程度排序：
 - [x] 下载器：`lib/sample-pack.js`（fetch 流式下载、SHA-256 校验、流式解 tar.gz、防路径穿越、成功后原子替换）；`index.js` 已接入：`cordis.patch.yml` 的 `samplePackUrl`/`samplePackSha256`/`autoDownloadSamples`；状态接口返回 `samples.download` 进度；首启/生成前自动下载；UI 显示下载进度并自动轮询；下载失败可重试。
 - [x] 测试：`tests/sample-pack.test.mjs`（4 pass：下载/校验/解压/进度、SHA 不匹配、HTTP 错误/空包/路径穿越、PAX 头）；`tests/host.test.mjs` 新增首启自动下载集成测试（4 pass）。
 - [x] 配置默认值：采样 `$DSH_HOME/piano-studio/samples`、输出 `$DSH_HOME/piano-studio/outputs`；`cordis.patch.yml` 已删除绝对路径。
-- [ ] **发布前操作**：把 `keylo-samples-1.0.0.tar.gz` 上传到 GitHub Release（建议 tag `v1.0.0`），把下载地址填到 `cordis.patch.yml` 的 `samplePackUrl`（形如 `https://github.com/<owner>/keylo/releases/download/v1.0.0/keylo-samples-1.0.0.tar.gz`）。`samplePackSha256` 已预填；如重新打包必须同步更新 SHA。重新生成采样包：`node tools/build-sample-pack.mjs <samplesDir> <outDir>`。
+- [ ] **发布前操作**：把 `keylo-samples-1.0.0.tar.gz` 上传到 GitHub Release（建议 tag `v1.0.0`），把下载地址填到 `cordis.patch.yml` 的 `samplePackUrl`（形如 `https://github.com/mybough/keylo/releases/download/v1.0.0/keylo-samples-1.0.0.tar.gz`）。`samplePackSha256` 已预填；如重新打包必须同步更新 SHA。重新生成采样包：`node tools/build-sample-pack.mjs <samplesDir> <outDir>`。
 - 说明：GitHub Release 单资产上限 2 GB，716 MB 可以；不要上传到 npm 包。用户首次打开插件/生成时会自动下载并显示进度（约 850 MB 解压后）；若用户已有采样目录则直接使用、不下载。
 
 ### 1.3 运行时/隐私/安全
@@ -112,10 +112,10 @@ DSH 没有官方索引；用户需在 **Plugins → Experimental plugins → Cus
         "en": "Chat-style piano composition with real Meta Piano samples, colored roll, pure-black staff PDF, and token usage.",
         "zh": "聊天式 AI 钢琴作曲：真实 Meta Piano 采样、彩色钢琴卷帘、纯黑五线谱 PDF、Token 用量。"
       },
-      "icon": "https://your.site/keylo/icon.svg",
+      "icon": "https://raw.githubusercontent.com/mybough/keylo/main/icon.svg",
       "author": "mybough",
-      "homepage": "https://github.com/<you>/keylo",
-      "repository": { "url": "https://github.com/<you>/keylo" },
+      "homepage": "https://github.com/mybough/keylo",
+      "repository": { "url": "https://github.com/mybough/keylo" },
       "metadata": { "keywords": ["piano", "music", "ai", "composition"], "labels": [], "sortKeys": {} },
       "versions": [
         {
@@ -147,7 +147,7 @@ DSH 没有官方索引；用户需在 **Plugins → Experimental plugins → Cus
 
 ## 6. 推荐落地顺序（最省力）
 
-1. 建公开 GitHub 仓库（如 `github.com/<owner>/keylo`），把本目录推上去；创建一个 Release（如 `v1.0.0`），上传采样包 `keylo-samples-1.0.0.tar.gz`（以及 `.sha256`）。把仓库 URL 和 Release 资产 URL 填入 `package.json` 的 `repository/homepage` 与 `cordis.patch.yml` 的 `samplePackUrl`。
+1. 建公开 GitHub 仓库（如 `github.com/mybough/keylo`），把本目录推上去；创建一个 Release（如 `v1.0.0`），上传采样包 `keylo-samples-1.0.0.tar.gz`（以及 `.sha256`）。把仓库 URL 和 Release 资产 URL 填入 `package.json` 的 `repository/homepage` 与 `cordis.patch.yml` 的 `samplePackUrl`。
 2. `npm login` → `npm publish`（公开包 `keylo@1.0.0`）。
 3. 验证 `npm view keylo`；在全新 profile 安装 `keylo@1.0.0`，确认首启下载采样、生成 45s/90s、KeyloAI 元数据。
 4. 如需 Discover：托管 `index.json`（把示例里的 URL 换掉），让用户在 Plugins → Experimental plugins → Custom plugin indexes 打开后添加你的 index URL。
