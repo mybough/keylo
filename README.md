@@ -6,9 +6,9 @@ Open **Keylo** (钢琴工坊) from the DSH sidebar and compose piano music in a 
 
 ## Install (public package)
 
-Once `keylo@1.0.0` is published to npm:
+Once `@mybough/keylo@1.0.0` is published to npm:
 
-- DSH Web: **Plugins → Add plugin** and enter `keylo@1.0.0`, or ask the agent to call `plugin_manager install_bundle` with `target: "keylo@1.0.0"`;
+- DSH Web: **Plugins → Add plugin** and enter `@mybough/keylo@1.0.0`, or ask the agent to call `plugin_manager install_bundle` with `target: "@mybough/keylo@1.0.0"`;
 - Local/internal: Plugins → Add plugin and pick an extracted directory (the current dev profile uses a local `link:` to this package).
 
 On first run the plugin downloads the sample pack from `samplePackUrl` (about 716 MB compressed / 850 MB extracted) into `$DSH_HOME/piano-studio/samples`, verifies its SHA-256, extracts it and shows progress in the status strip. Existing samples are used as-is and skip the download. The npm package has not been published yet — the author runs `npm publish` after logging in (see `docs/PUBLISHING.md`).

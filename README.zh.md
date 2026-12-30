@@ -6,9 +6,9 @@
 
 ## 安装（公开包）
 
-发布后（`keylo@1.0.0` 在 npm 上），用户有两种安装方式：
+发布后（`@mybough/keylo@1.0.0` 在 npm 上），用户有两种安装方式：
 
-- DSH Web：**Plugins → Add plugin** 输入 `keylo@1.0.0`，或让 agent 调 `plugin_manager install_bundle`（`target: "keylo@1.0.0"`）；
+- DSH Web：**Plugins → Add plugin** 输入 `@mybough/keylo@1.0.0`，或让 agent 调 `plugin_manager install_bundle`（`target: "@mybough/keylo@1.0.0"`）；
 - 本地目录/内测：Plugins → Add plugin 选择解压后的目录（当前开发机就是 link 本地包）。
 
 首次运行会自动从 `cordis.patch.yml` 的 `samplePackUrl` 下载采样包（约 716 MB 压缩 / 850 MB 解压）到 `$DSH_HOME/piano-studio/samples`；在状态条看到下载进度，完成后即可使用。已有采样目录时不会重复下载。发布前需把采样包上传到 GitHub Release 并填入 URL（见 `docs/PUBLISHING.md`）。当前 npm 包尚未真正 `npm publish`（由作者登录后执行）。
@@ -111,7 +111,7 @@ $DSH_HOME/piano-studio/
 | `planAttempts` | `2` | 主题规划最多尝试次数 |
 | `engraveStaff` | `true` | 关闭则不生成五线谱（卡片隐藏五线谱标签与 PDF） |
 
-改 `cordis.patch.yml` 后，在 DSH 插件管理里停用再启用 `keylo`（或重启 DSH）生效；仅改 `client.js` 有时需要同一操作让 HMR 重新加载链接包。
+改 `cordis.patch.yml` 后，在 DSH 插件管理里停用再启用 `@mybough/keylo`（或重启 DSH）生效；仅改 `client.js` 有时需要同一操作让 HMR 重新加载链接包。
 
 ## 目录结构
 

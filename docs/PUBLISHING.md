@@ -2,7 +2,7 @@
 
 本文按当前 DSH `0.2.2-rc.5` 的插件机制说明如何把 `piano-studio` 发布出去。依据：DSH 内置 `dsh-doc` 的 `plugin-development.md`、`host-plugin.md`、`plugin-details.md`，以及 `@deepseek-ai/dsh-plugin-manager`、`@deepseek-ai/dsh-plugin-market`、`@deepseek-ai/dsh-plugin-market-index` 的 README/类型定义。
 
-> **当前状态（2026-12-30）**：发布准备已基本完成——公开包名 **`keylo`**（查询 npm 为 404 可用）、版本 **1.0.0**、`MIT` 许可、`author: mybough`、`engines.dsh: >=0.2.2-rc.5`、去掉 `private`、删除机器相关的绝对路径、默认数据目录为 `$DSH_HOME/piano-studio`；新增首启采样包自动下载/校验/解压（`lib/sample-pack.js`，Host 已接入，含单测与首启集成测试）；已构建采样包（750,791,789 字节 ≈ 716 MB，SHA-256 `3af757391b6f88868164b007c50bc25e9c77dcf7d09d57905c263286166377ac`）。
+> **当前状态（2026-12-30）**：发布准备已基本完成——公开包名 **`@mybough/keylo`**（npm 以 `keylo` 与 `keyv` 过相似为由拒绝无 scope 名，官方建议改用 `@mybough/keylo` 并 `--access public`；该 scoped 名查 npm 为 404 可用）、版本 **1.0.0**、`MIT` 许可、`author: mybough`、`engines.dsh: >=0.2.2-rc.5`、去掉 `private`、删除机器相关的绝对路径、默认数据目录为 `$DSH_HOME/piano-studio`；新增首启采样包自动下载/校验/解压（`lib/sample-pack.js`，Host 已接入，含单测与首启集成测试）；已构建采样包（750,791,789 字节 ≈ 716 MB，SHA-256 `3af757391b6f88868164b007c50bc25e9c77dcf7d09d57905c263286166377ac`）。
 >
 > **维护者发布前还需**：① 创建公开 GitHub 仓库并上传采样包到 Release；② 填写 `cordis.patch.yml` 的 `samplePackUrl` 与 `package.json` 的 `repository/homepage`；③ 本机 `npm login` 后执行 `npm publish`。下文是完整流程与依据。
 
@@ -22,8 +22,8 @@ DSH 里“别人能用”有三条路，按省事程度排序：
 
 ### 1.1 包名、private、元数据（已完成大部分，仅剩仓库 URL）
 
-- [x] `package.json`：`name: "keylo"`、`version: "1.0.0"`、`license: "MIT"`、`author: "KeyloAI"`、`keywords`、`engines.dsh: ">=0.2.2-rc.5"`；去掉 `private`。
-- [x] 改名同步：`cordis.patch.yml` row `name: keylo`、`client.js` 模块 id `keylo`、开发 profile 已迁移为 `keylo`（link 本地包，active）。
+- [x] `package.json`：`name: "@mybough/keylo"`、`version: "1.0.0"`、`license: "MIT"`、`author: "KeyloAI"`、`keywords`、`engines.dsh: ">=0.2.2-rc.5"`；去掉 `private`。
+- [x] 改名同步：`cordis.patch.yml` row `name: '@mybough/keylo'`、`client.js` 模块 id `@mybough/keylo`、开发 profile 已迁移为 `@mybough/keylo`（link 本地包，active）。注：无 scope 的 `keylo` 被 npm 以“与 keyv 过于相似”拒绝发布，因此按 npm 建议改用 `@mybough/keylo`（`--access public`）。
 - [x] `LICENSE`（MIT，2026 mybough；附采样 CC0 / 谱号公共领域说明）。
 - [ ] `repository` / `homepage`：等你给 GitHub 仓库 URL 后补进 `package.json`（npm 详情页会显示）。
 - [ ] 发布前 `npm pack --dry-run` 复核文件清单（当前 `files` 含 `LICENSE`、`docs`、`vendor`、`tests`；`vendor/examples/sample-45s.pdf` 约 5 MB，如想更小可去掉 `vendor` 或 examples）。
@@ -62,14 +62,14 @@ DSH 里“别人能用”有三条路，按省事程度排序：
 cd keylo
 npm login
 npm pack --dry-run          # 检查清单/大小；确认名字 keylo、版本 1.0.0
-npm publish --access public # 公开包；若 npm 提示 keylo 已被占用请先用 npm view keylo 确认
+npm publish --access public # 公开包；若 npm 提示 keylo 已被占用请先用 npm view @mybough/keylo 确认
 ```
 
-3. 验证：`npm view keylo version dist.tarball`。
+3. 验证：`npm view @mybough/keylo version dist.tarball`。
 4. 用户安装（任选其一）：
-   - DSH Web：**Plugins** → **Add plugin** → 输入 `keylo@1.0.0`；
-   - 或让 agent 调 `plugin_manager` `action: install_bundle`，`target: "keylo@1.0.0"`；
-   - 或使用当前 DSH 版本提供的 `dsh plugin` 命令（以 `dsh plugin --help` 为准；例如 `dsh plugin --profile <profile> add keylo@1.0.0`）。
+   - DSH Web：**Plugins** → **Add plugin** → 输入 `@mybough/keylo@1.0.0`；
+   - 或让 agent 调 `plugin_manager` `action: install_bundle`，`target: "@mybough/keylo@1.0.0"`；
+   - 或使用当前 DSH 版本提供的 `dsh plugin` 命令（以 `dsh plugin --help` 为准；例如 `dsh plugin --profile <profile> add @mybough/keylo@1.0.0`）。
 5. 首次使用：打开侧栏「钢琴工坊」；插件会从 `samplePackUrl` 自动下载采样包（约 716 MB 压缩 / 850 MB 解压）并校验、解压到 `$DSH_HOME/piano-studio/samples`，状态条显示进度；完成后即可生成。若用户已有采样，则跳过下载。
 6. 后续发版：改版本号（SemVer）→ `npm publish` → 用户 Plugins 页 **Update**（registry 安装的 bundle 支持版本更新；替换已安装包后按 DSH 提示可能需要重启 DSH 才加载新 JS 生成）。
 
@@ -148,8 +148,8 @@ DSH 没有官方索引；用户需在 **Plugins → Experimental plugins → Cus
 ## 6. 推荐落地顺序（最省力）
 
 1. 建公开 GitHub 仓库（如 `github.com/mybough/keylo`），把本目录推上去；创建一个 Release（如 `v1.0.0`），上传采样包 `keylo-samples-1.0.0.tar.gz`（以及 `.sha256`）。把仓库 URL 和 Release 资产 URL 填入 `package.json` 的 `repository/homepage` 与 `cordis.patch.yml` 的 `samplePackUrl`。
-2. `npm login` → `npm publish`（公开包 `keylo@1.0.0`）。
-3. 验证 `npm view keylo`；在全新 profile 安装 `keylo@1.0.0`，确认首启下载采样、生成 45s/90s、KeyloAI 元数据。
+2. `npm login` → `npm publish`（公开包 `@mybough/keylo@1.0.0`）。
+3. 验证 `npm view @mybough/keylo`；在全新 profile 安装 `@mybough/keylo@1.0.0`，确认首启下载采样、生成 45s/90s、KeyloAI 元数据。
 4. 如需 Discover：托管 `index.json`（把示例里的 URL 换掉），让用户在 Plugins → Experimental plugins → Custom plugin indexes 打开后添加你的 index URL。
 5. 每次发版：SemVer + npm publish + 更新 index 的 `versions`/`publishTimestamp`；若重新打包采样，更新 `samplePackSha256`/`samplePackUrl`。
 

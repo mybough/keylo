@@ -1,7 +1,7 @@
 # Keylo v1.0.0 · 验证记录
 
 日期：2026-12-30（Asia/Shanghai）；首轮记录约 11:05，第二轮约 11:40，第三轮约 11:58，**对外发布版本统一为 1.0.0（约 12:20）**（开发过程中曾临时使用 2.0/2.1 内部版本号）。  
-环境：DeepSeek Harness Desktop 0.2.2-rc.5（`DSH_PROFILE=desktop`）；Web GUI `http://127.0.0.1:49834`；插件 `keylo` 1.0.0（`link:` 本地包，Host row `include:piano-studio`；由 `@local/piano-studio` 迁移改名）；数据目录 `piano-studio-data/`。  
+环境：DeepSeek Harness Desktop 0.2.2-rc.5（`DSH_PROFILE=desktop`）；Web GUI `http://127.0.0.1:49834`；插件 `@mybough/keylo` 1.0.0（`link:` 本地包，Host row `include:piano-studio`；由 `@local/piano-studio` 迁移改名）；数据目录 `piano-studio-data/`。  
 说明：本文区分「自动化验证」「本机集成验证」「真实模型/用户确认」三类证据；未实测的项目明确标为待确认，不把 mock 结果当作真实模型结果。
 
 ## 1. V1 → V2 需求对照
@@ -70,7 +70,7 @@ UI harness v2 覆盖（第二轮已更新）：欢迎页/8 风格卡（含图标
 
 ## 3. 本机集成/构建验证
 
-- 插件状态（1.0.0 发布准备）：旧 `@local/piano-studio` 已 `remove_bundle`，再 `install_bundle` 本地目录 → bundle `keylo` 1.0.0，`application: applied`、`warnings: []`；`list_plugins` → `include:piano-studio`，`moduleName: keylo`，`enabled:true`、`fiberPhase: active`；`client.js` 模块 id 为 `keylo`。
+- 插件状态（1.0.0 发布准备）：旧 `@local/piano-studio` 已 `remove_bundle`，再 `install_bundle` 本地目录 → bundle `@mybough/keylo` 1.0.0，`application: applied`、`warnings: []`；`list_plugins` → `include:piano-studio`，`moduleName: keylo`，`enabled:true`、`fiberPhase: active`；`client.js` 模块 id 为 `keylo`。
 - 发布准备（详见 `docs/PUBLISHING.md`）：`package.json` 改名 `keylo`、1.0.0、MIT、author mybough、`engines.dsh: >=0.2.2-rc.5`、去 `private`；`LICENSE` 已加；`cordis.patch.yml` 去掉本机绝对路径，默认 `$DSH_HOME/piano-studio/{samples,outputs}`；本机 `~/.dsh/piano-studio` junction 指向 `default-workspace/piano-studio-data`（采样与 12 首作品继续可用）；`npm pack --dry-run` 46 个文件约 5.8 MB（不含采样）；采样包 `piano-studio-data/dist/keylo-samples-1.0.0.tar.gz` 750,791,789 字节、SHA-256 `3af757…377ac`，已用系统 tar 与 `lib/sample-pack.js` 实际解压验证 355 条目/352 WAV（40s）。`samplePackUrl` 待作者上传 GitHub Release 后填写；`keylo` 在 npm 查询为 404（可用，发布时可能变化）。
 - 鉴权：未携带登录态请求 `GET /api/piano-studio/status|history|audio|staff` 均返回 **401**；页面根 `/` 未鉴权返回 401；未知路由同样 401（认证先于路由），因此无法用未鉴权请求区分路由存在性；路由存在性由 host 集成测试（真实 `ctx.connection.fetch.register`）验证。
 - API 边界：`presentPiece` 对真实旧作品 `20261230-105416-822307` 实测 — `rawOutput/systemPrompt/userPrompt/plan` 全部 undefined；`style` 归一为自动；`staff`（含 `timeline`）、`staffSvgUrl`、`staffPdfUrl` 存在；`history` 10 首均有 `hasStaff:true`。

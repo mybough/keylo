@@ -6,7 +6,7 @@
 # and `samplePackSha256` to its digest; the plugin downloads it on first run.
 - insert:
     - id: piano-studio
-      name: keylo
+      name: '@mybough/keylo'
       config:
         # First-run sample pack (tar.gz) and its SHA-256. The pack is uploaded
         # as the v1.0.0 GitHub Release asset:
